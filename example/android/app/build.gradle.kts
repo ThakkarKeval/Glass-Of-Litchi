@@ -6,7 +6,11 @@ plugins {
 
 android {
     namespace = "com.cavernlabs.glass.of.litchi.glass_of_litchi_example"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

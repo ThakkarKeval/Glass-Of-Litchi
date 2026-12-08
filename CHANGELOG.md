@@ -1,3 +1,7 @@
+## 0.0.3
+
+* Updated example Android tooling (AGP `9.5.3`, Kotlin `2.5.0`, Gradle `9.9.3`, and `compileSdk` 37 minor API level 1) and iOS/Flutter dependencies (`cupertino_icons` `^2.0.0`).
+
 ## 0.0.2
 
 * Migrated imports from deprecated `package:flutter/material.dart` to `package:material_ui/material_ui.dart` for Flutter 3.47+ / 3.50+ compatibility.
