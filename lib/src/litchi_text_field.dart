@@ -268,7 +268,8 @@ class _LitchiTextFieldState extends State<LitchiTextField> {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveFocusedFlavour = widget.focusedFlavour ??
+    final effectiveFocusedFlavour =
+        widget.focusedFlavour ??
         widget.flavour.copyWith(
           borderWidth: (widget.flavour.borderWidth * 1.5).clamp(1.5, 3.0),
           specularOpacity: 0.95,
@@ -277,8 +278,9 @@ class _LitchiTextFieldState extends State<LitchiTextField> {
           ),
         );
 
-    final effectiveFlavour =
-        _isFocused ? effectiveFocusedFlavour : widget.flavour;
+    final effectiveFlavour = _isFocused
+        ? effectiveFocusedFlavour
+        : widget.flavour;
 
     final defaultTextStyle = const TextStyle(
       color: Colors.white,

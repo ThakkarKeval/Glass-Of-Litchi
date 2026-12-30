@@ -60,8 +60,9 @@ class LitchiCard extends StatefulWidget {
     double vibrancy = 1.0,
     double cornerSmoothing = 0.6,
     Color tintColor = const Color(0x1AFFFFFF),
-    BorderRadiusGeometry borderRadius =
-        const BorderRadius.all(Radius.circular(24.0)),
+    BorderRadiusGeometry borderRadius = const BorderRadius.all(
+      Radius.circular(24.0),
+    ),
     EdgeInsetsGeometry padding = const EdgeInsets.all(20.0),
     EdgeInsetsGeometry? margin,
     double? width,
@@ -297,16 +298,19 @@ class _LitchiCardState extends State<LitchiCard>
   Widget build(BuildContext context) {
     final effectiveAngle = widget.lightAngle ?? widget.flavour.lightAngle;
     final effectiveDepth = widget.depth ?? widget.flavour.depth;
-    final effectiveElevation =
-        widget.elevation > 0 ? widget.elevation : (effectiveDepth * 1.2);
+    final effectiveElevation = widget.elevation > 0
+        ? widget.elevation
+        : (effectiveDepth * 1.2);
 
-    final effectiveShadowColor = widget.shadowColor ??
+    final effectiveShadowColor =
+        widget.shadowColor ??
         widget.flavour.tintColor.withValues(
           alpha: (widget.flavour.tintColor.a * 0.75).clamp(0.04, 0.28),
         );
 
-    final resolvedRadius =
-        widget.borderRadius.resolve(Directionality.of(context));
+    final resolvedRadius = widget.borderRadius.resolve(
+      Directionality.of(context),
+    );
 
     Widget card = AnimatedBuilder(
       animation: _springAnimation,
@@ -330,10 +334,9 @@ class _LitchiCardState extends State<LitchiCard>
             ? ((pos.dy / cardHeight) * 2.0 - 1.0).clamp(-1.0, 1.0)
             : 0.0;
 
-        final dynamicLightAngle =
-            (widget.enableDynamicLight && isInteracting)
-                ? (effectiveAngle + (nx * 26.0 - ny * 18.0) * interactionT)
-                : effectiveAngle;
+        final dynamicLightAngle = (widget.enableDynamicLight && isInteracting)
+            ? (effectiveAngle + (nx * 26.0 - ny * 18.0) * interactionT)
+            : effectiveAngle;
 
         final panel = _buildGlassPanel(
           context,

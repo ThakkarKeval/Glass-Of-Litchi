@@ -210,8 +210,9 @@ class _LitchiChipState extends State<LitchiChip>
 
     final effectiveSelectedFlavour =
         widget.selectedFlavour ?? LitchiFlavour.juicy;
-    final effectiveFlavour =
-        widget.selected ? effectiveSelectedFlavour : widget.flavour;
+    final effectiveFlavour = widget.selected
+        ? effectiveSelectedFlavour
+        : widget.flavour;
 
     final content = Row(
       mainAxisSize: MainAxisSize.min,
@@ -257,10 +258,7 @@ class _LitchiChipState extends State<LitchiChip>
         child: AnimatedBuilder(
           animation: _controller,
           builder: (context, child) {
-            return Transform.scale(
-              scale: _scaleAnimation.value,
-              child: child,
-            );
+            return Transform.scale(scale: _scaleAnimation.value, child: child);
           },
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),

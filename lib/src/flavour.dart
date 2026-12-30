@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
+
 import 'package:material_ui/material_ui.dart';
 
 /// Calculates the (begin, end) [Alignment] pair for a given angle in degrees.
@@ -136,10 +137,26 @@ List<double> createVibrancyMatrix(double vibrancy) {
   final b3 = inv * lumB + v;
 
   return [
-    r1, r2, r3, 0.0, 0.0,
-    g1, g2, g3, 0.0, 0.0,
-    b1, b2, b3, 0.0, 0.0,
-    0.0, 0.0, 0.0, 1.0, 0.0,
+    r1,
+    r2,
+    r3,
+    0.0,
+    0.0,
+    g1,
+    g2,
+    g3,
+    0.0,
+    0.0,
+    b1,
+    b2,
+    b3,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
   ];
 }
 

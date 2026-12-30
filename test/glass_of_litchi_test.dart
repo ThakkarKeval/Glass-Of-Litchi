@@ -560,10 +560,7 @@ void main() {
                       label: Text('Snacks'),
                       badgeText: '2',
                     ),
-                    LitchiSegment(
-                      value: 'desserts',
-                      label: Text('Desserts'),
-                    ),
+                    LitchiSegment(value: 'desserts', label: Text('Desserts')),
                   ],
                 );
               },
@@ -635,7 +632,9 @@ void main() {
                       builder: (ctx) {
                         return LitchiDialog(
                           title: const Text('Order Spritzer?'),
-                          content: const Text('This will order fresh lychee soda.'),
+                          content: const Text(
+                            'This will order fresh lychee soda.',
+                          ),
                           actions: [
                             TextButton(
                               onPressed: () {
@@ -757,35 +756,38 @@ void main() {
       expect(find.text('Noise Glass'), findsOneWidget);
     });
 
-    testWidgets('LitchiCard responds to mouse hover and adjusts dynamic lighting', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: LitchiCard(
-                width: 200,
-                height: 100,
-                enableHoverEffect: true,
-                enableDynamicLight: true,
-                onTap: () {},
-                child: const Text('Hover Card'),
+    testWidgets(
+      'LitchiCard responds to mouse hover and adjusts dynamic lighting',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Center(
+                child: LitchiCard(
+                  width: 200,
+                  height: 100,
+                  enableHoverEffect: true,
+                  enableDynamicLight: true,
+                  onTap: () {},
+                  child: const Text('Hover Card'),
+                ),
               ),
             ),
           ),
-        ),
-      );
+        );
 
-      expect(find.text('Hover Card'), findsOneWidget);
+        expect(find.text('Hover Card'), findsOneWidget);
 
-      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      await gesture.addPointer(location: Offset.zero);
-      await gesture.moveTo(tester.getCenter(find.text('Hover Card')));
-      await tester.pumpAndSettle();
+        final gesture = await tester.createGesture(
+          kind: PointerDeviceKind.mouse,
+        );
+        await gesture.addPointer(location: Offset.zero);
+        await gesture.moveTo(tester.getCenter(find.text('Hover Card')));
+        await tester.pumpAndSettle();
 
-      await gesture.removePointer();
-    });
+        await gesture.removePointer();
+      },
+    );
 
     testWidgets('LitchiScope propagates noise to child glass', (tester) async {
       await tester.pumpWidget(
@@ -793,9 +795,7 @@ void main() {
           home: Scaffold(
             body: LitchiScope(
               noise: 15.0,
-              child: LitchiGlass(
-                child: const Text('Scoped Noise Glass'),
-              ),
+              child: LitchiGlass(child: const Text('Scoped Noise Glass')),
             ),
           ),
         ),
@@ -867,26 +867,29 @@ void main() {
       expect(f1, isNot(equals(f3)));
     });
 
-    testWidgets('LitchiGlass renders with vibrancy filter applied to backdrop', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: LitchiGlass(
-                vibrancy: 1.4,
-                child: const Text('Vibrant Glass Content'),
+    testWidgets(
+      'LitchiGlass renders with vibrancy filter applied to backdrop',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Center(
+                child: LitchiGlass(
+                  vibrancy: 1.4,
+                  child: const Text('Vibrant Glass Content'),
+                ),
               ),
             ),
           ),
-        ),
-      );
+        );
 
-      expect(find.text('Vibrant Glass Content'), findsOneWidget);
-      final backdrop = tester.widget<BackdropFilter>(find.byType(BackdropFilter));
-      expect(backdrop.filter, isNotNull);
-    });
+        expect(find.text('Vibrant Glass Content'), findsOneWidget);
+        final backdrop = tester.widget<BackdropFilter>(
+          find.byType(BackdropFilter),
+        );
+        expect(backdrop.filter, isNotNull);
+      },
+    );
 
     testWidgets('LitchiScope propagates vibrancy to child glass', (
       tester,
@@ -896,9 +899,7 @@ void main() {
           home: Scaffold(
             body: LitchiScope(
               vibrancy: 1.5,
-              child: LitchiGlass(
-                child: const Text('Scoped Vibrant Glass'),
-              ),
+              child: LitchiGlass(child: const Text('Scoped Vibrant Glass')),
             ),
           ),
         ),
@@ -928,10 +929,7 @@ void main() {
                   vibrancy: 1.25,
                   label: const Text('Chip with Vibrancy'),
                 ),
-                LitchiTextField(
-                  vibrancy: 1.2,
-                  hintText: 'Search...',
-                ),
+                LitchiTextField(vibrancy: 1.2, hintText: 'Search...'),
                 LitchiSegmentedControl<int>(
                   vibrancy: 1.3,
                   selectedValue: 0,
@@ -1032,9 +1030,7 @@ void main() {
             home: MediaQuery(
               data: MediaQueryData(textScaler: TextScaler.linear(2.5)),
               child: Scaffold(
-                body: LitchiTextField(
-                  hintText: 'Accessible Large Text',
-                ),
+                body: LitchiTextField(hintText: 'Accessible Large Text'),
               ),
             ),
           ),

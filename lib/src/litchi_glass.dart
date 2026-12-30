@@ -227,10 +227,11 @@ class LitchiGlass extends StatelessWidget {
     final effectiveDispersion =
         dispersion ?? scope?.dispersion ?? flavour.dispersion;
     final effectiveSplay = splay ?? flavour.splay;
-    final effectiveNoise =
-        (noise ?? scope?.noise ?? flavour.noise).clamp(0.0, 100.0);
-    final effectiveVibrancy =
-        vibrancy ?? scope?.vibrancy ?? flavour.vibrancy;
+    final effectiveNoise = (noise ?? scope?.noise ?? flavour.noise).clamp(
+      0.0,
+      100.0,
+    );
+    final effectiveVibrancy = vibrancy ?? scope?.vibrancy ?? flavour.vibrancy;
     final effectiveBorderWidth = borderWidth ?? flavour.borderWidth;
     final effectiveSmoothing =
         (cornerSmoothing ?? scope?.cornerSmoothing ?? 0.6).clamp(0.0, 1.0);
@@ -517,8 +518,9 @@ class _LitchiNoisePainter extends CustomPainter {
         alpha: (noise / 100.0 * 0.04).clamp(0.0, 0.07),
       );
     final random = math.Random(42);
-    final count =
-        ((size.width * size.height) / 80.0).clamp(20.0, 800.0).toInt();
+    final count = ((size.width * size.height) / 80.0)
+        .clamp(20.0, 800.0)
+        .toInt();
     for (int i = 0; i < count; i++) {
       final x = random.nextDouble() * size.width;
       final y = random.nextDouble() * size.height;

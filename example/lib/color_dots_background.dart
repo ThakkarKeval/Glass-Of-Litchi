@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 /// A deep, celestial starry night sky background with twinkling stars,
@@ -12,9 +13,7 @@ class StarrySkyBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const IgnorePointer(
-      child: RepaintBoundary(
-        child: CustomPaint(painter: _StarrySkyPainter()),
-      ),
+      child: RepaintBoundary(child: CustomPaint(painter: _StarrySkyPainter())),
     );
   }
 }
@@ -43,11 +42,7 @@ class _StarrySkyPainter extends CustomPainter {
     final spaceGradient = LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
-      colors: const [
-        Color(0xFF040508),
-        Color(0xFF080A12),
-        Color(0xFF05060A),
-      ],
+      colors: const [Color(0xFF040508), Color(0xFF080A12), Color(0xFF05060A)],
     );
     canvas.drawRect(rect, Paint()..shader = spaceGradient.createShader(rect));
 
@@ -59,16 +54,17 @@ class _StarrySkyPainter extends CustomPainter {
       nebula1Center,
       nebula1Radius,
       Paint()
-        ..shader = RadialGradient(
-          colors: [
-            const Color(0xFF6B1D42).withValues(alpha: 0.22),
-            const Color(0xFF3B1028).withValues(alpha: 0.10),
-            Colors.transparent,
-          ],
-          stops: const [0.0, 0.50, 1.0],
-        ).createShader(
-          Rect.fromCircle(center: nebula1Center, radius: nebula1Radius),
-        ),
+        ..shader =
+            RadialGradient(
+              colors: [
+                const Color(0xFF6B1D42).withValues(alpha: 0.22),
+                const Color(0xFF3B1028).withValues(alpha: 0.10),
+                Colors.transparent,
+              ],
+              stops: const [0.0, 0.50, 1.0],
+            ).createShader(
+              Rect.fromCircle(center: nebula1Center, radius: nebula1Radius),
+            ),
     );
 
     // Deep sapphire-indigo nebula (Bottom-left)
@@ -78,16 +74,17 @@ class _StarrySkyPainter extends CustomPainter {
       nebula2Center,
       nebula2Radius,
       Paint()
-        ..shader = RadialGradient(
-          colors: [
-            const Color(0xFF1E1B4B).withValues(alpha: 0.32),
-            const Color(0xFF0F172A).withValues(alpha: 0.12),
-            Colors.transparent,
-          ],
-          stops: const [0.0, 0.55, 1.0],
-        ).createShader(
-          Rect.fromCircle(center: nebula2Center, radius: nebula2Radius),
-        ),
+        ..shader =
+            RadialGradient(
+              colors: [
+                const Color(0xFF1E1B4B).withValues(alpha: 0.32),
+                const Color(0xFF0F172A).withValues(alpha: 0.12),
+                Colors.transparent,
+              ],
+              stops: const [0.0, 0.55, 1.0],
+            ).createShader(
+              Rect.fromCircle(center: nebula2Center, radius: nebula2Radius),
+            ),
     );
 
     // 3. Faint constellation guide lines
@@ -125,8 +122,10 @@ class _StarrySkyPainter extends CustomPainter {
         // Skip some cells naturally for varied galactic density
         if (random.nextDouble() > 0.72) continue;
 
-        final cx = c * cellSize + (random.nextDouble() - 0.5) * (cellSize * 0.85);
-        final cy = r * cellSize + (random.nextDouble() - 0.5) * (cellSize * 0.85);
+        final cx =
+            c * cellSize + (random.nextDouble() - 0.5) * (cellSize * 0.85);
+        final cy =
+            r * cellSize + (random.nextDouble() - 0.5) * (cellSize * 0.85);
         final starPos = Offset(cx, cy);
 
         final starColor = _starColors[random.nextInt(_starColors.length)];

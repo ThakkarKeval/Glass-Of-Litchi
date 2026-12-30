@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'color_dots_background.dart';
+
 import 'package:glass_of_litchi/glass_of_litchi.dart';
 
 class _CategoryData {
@@ -61,13 +62,37 @@ class _GlassListScreenState extends State<GlassListScreen> {
 
   final List<_CategoryData> _categories = const [
     _CategoryData(id: 'All', label: 'All Drinks', icon: Icons.auto_awesome),
-    _CategoryData(id: 'Luxury', label: 'Luxury Reserve', icon: Icons.workspace_premium_rounded),
-    _CategoryData(id: 'Juicy', label: 'Juicy Pulp', icon: Icons.water_drop_rounded),
-    _CategoryData(id: 'Frosted', label: 'Frosted Dew', icon: Icons.ac_unit_rounded),
-    _CategoryData(id: 'Crystal', label: 'Crystal Glaze', icon: Icons.diamond_outlined),
-    _CategoryData(id: 'Desserts', label: 'Milky Treats', icon: Icons.icecream_outlined),
+    _CategoryData(
+      id: 'Luxury',
+      label: 'Luxury Reserve',
+      icon: Icons.workspace_premium_rounded,
+    ),
+    _CategoryData(
+      id: 'Juicy',
+      label: 'Juicy Pulp',
+      icon: Icons.water_drop_rounded,
+    ),
+    _CategoryData(
+      id: 'Frosted',
+      label: 'Frosted Dew',
+      icon: Icons.ac_unit_rounded,
+    ),
+    _CategoryData(
+      id: 'Crystal',
+      label: 'Crystal Glaze',
+      icon: Icons.diamond_outlined,
+    ),
+    _CategoryData(
+      id: 'Desserts',
+      label: 'Milky Treats',
+      icon: Icons.icecream_outlined,
+    ),
     _CategoryData(id: 'Rose', label: 'Rose Petal', icon: Icons.spa_rounded),
-    _CategoryData(id: 'Citrus', label: 'Golden Yuzu', icon: Icons.wb_sunny_rounded),
+    _CategoryData(
+      id: 'Citrus',
+      label: 'Golden Yuzu',
+      icon: Icons.wb_sunny_rounded,
+    ),
   ];
 
   final List<_MenuItem> _allMenuItems = const [
@@ -151,13 +176,19 @@ class _GlassListScreenState extends State<GlassListScreen> {
   List<_MenuItem> get _filteredMenuItems {
     var items = _allMenuItems;
     if (_selectedCategoryId != 'All') {
-      items = items.where((item) => item.categoryId == _selectedCategoryId).toList();
+      items = items
+          .where((item) => item.categoryId == _selectedCategoryId)
+          .toList();
     }
     if (_searchQuery.trim().isNotEmpty) {
       final q = _searchQuery.toLowerCase();
-      items = items.where((item) =>
-          item.title.toLowerCase().contains(q) ||
-          item.subtitle.toLowerCase().contains(q)).toList();
+      items = items
+          .where(
+            (item) =>
+                item.title.toLowerCase().contains(q) ||
+                item.subtitle.toLowerCase().contains(q),
+          )
+          .toList();
     }
     return items;
   }
@@ -200,7 +231,10 @@ class _GlassListScreenState extends State<GlassListScreen> {
                                         _searchController.clear();
                                         setState(() => _searchQuery = '');
                                       },
-                                      child: const Icon(Icons.close, size: 18.0),
+                                      child: const Icon(
+                                        Icons.close,
+                                        size: 18.0,
+                                      ),
                                     )
                                   : null,
                               onChanged: (val) =>
@@ -327,7 +361,11 @@ class _GlassListScreenState extends State<GlassListScreen> {
                                 ),
                                 const Row(
                                   children: [
-                                    Icon(Icons.star, color: Color(0xFFFFD700), size: 16.0),
+                                    Icon(
+                                      Icons.star,
+                                      color: Color(0xFFFFD700),
+                                      size: 16.0,
+                                    ),
                                     SizedBox(width: 4.0),
                                     Text(
                                       '4.9',
@@ -369,7 +407,10 @@ class _GlassListScreenState extends State<GlassListScreen> {
                                   children: [
                                     Text(
                                       'Price',
-                                      style: TextStyle(fontSize: 11.0, color: Colors.white60),
+                                      style: TextStyle(
+                                        fontSize: 11.0,
+                                        color: Colors.white60,
+                                      ),
                                     ),
                                     Text(
                                       '\$8.50',
@@ -414,15 +455,15 @@ class _GlassListScreenState extends State<GlassListScreen> {
                                               Navigator.pop(ctx);
                                               ScaffoldMessenger.of(context)
                                                   .showSnackBar(
-                                                const SnackBar(
-                                                  content: Text(
-                                                    'Ordered Lychee Rose Spritzer! 🍹',
-                                                  ),
-                                                  duration: Duration(
-                                                    seconds: 2,
-                                                  ),
-                                                ),
-                                              );
+                                                    const SnackBar(
+                                                      content: Text(
+                                                        'Ordered Lychee Rose Spritzer! 🍹',
+                                                      ),
+                                                      duration: Duration(
+                                                        seconds: 2,
+                                                      ),
+                                                    ),
+                                                  );
                                             },
                                             child: const Text('Confirm Order'),
                                           ),
@@ -462,7 +503,11 @@ class _GlassListScreenState extends State<GlassListScreen> {
                               child: const Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Icon(Icons.water_drop, color: Color(0xFF00E5FF), size: 24.0),
+                                  Icon(
+                                    Icons.water_drop,
+                                    color: Color(0xFF00E5FF),
+                                    size: 24.0,
+                                  ),
                                   SizedBox(height: 10.0),
                                   Text(
                                     '99.8%',
@@ -475,7 +520,10 @@ class _GlassListScreenState extends State<GlassListScreen> {
                                   SizedBox(height: 2.0),
                                   Text(
                                     'Dewy Purity',
-                                    style: TextStyle(fontSize: 12.0, color: Colors.white60),
+                                    style: TextStyle(
+                                      fontSize: 12.0,
+                                      color: Colors.white60,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -489,7 +537,11 @@ class _GlassListScreenState extends State<GlassListScreen> {
                               child: const Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Icon(Icons.auto_awesome, color: Color(0xFFFF6E8A), size: 24.0),
+                                  Icon(
+                                    Icons.auto_awesome,
+                                    color: Color(0xFFFF6E8A),
+                                    size: 24.0,
+                                  ),
                                   SizedBox(height: 10.0),
                                   Text(
                                     '12.4k',
@@ -502,7 +554,10 @@ class _GlassListScreenState extends State<GlassListScreen> {
                                   SizedBox(height: 2.0),
                                   Text(
                                     'Active Sips',
-                                    style: TextStyle(fontSize: 12.0, color: Colors.white60),
+                                    style: TextStyle(
+                                      fontSize: 12.0,
+                                      color: Colors.white60,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -540,7 +595,8 @@ class _GlassListScreenState extends State<GlassListScreen> {
                                 const SizedBox(width: 12.0),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: const [
                                       Text(
                                         'Litchi Lounge Lo-Fi',
@@ -553,7 +609,10 @@ class _GlassListScreenState extends State<GlassListScreen> {
                                       SizedBox(height: 2.0),
                                       Text(
                                         'Chill Beats to Code Glass UI',
-                                        style: TextStyle(fontSize: 12.0, color: Colors.white60),
+                                        style: TextStyle(
+                                          fontSize: 12.0,
+                                          color: Colors.white60,
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -566,7 +625,8 @@ class _GlassListScreenState extends State<GlassListScreen> {
                                     color: Colors.white,
                                     size: 38.0,
                                   ),
-                                  onPressed: () => setState(() => _isPlaying = !_isPlaying),
+                                  onPressed: () =>
+                                      setState(() => _isPlaying = !_isPlaying),
                                 ),
                               ],
                             ),
@@ -576,13 +636,18 @@ class _GlassListScreenState extends State<GlassListScreen> {
                                 activeTrackColor: const Color(0xFFFF5277),
                                 inactiveTrackColor: Colors.white24,
                                 thumbColor: Colors.white,
-                                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6.0),
-                                overlayShape: const RoundSliderOverlayShape(overlayRadius: 12.0),
+                                thumbShape: const RoundSliderThumbShape(
+                                  enabledThumbRadius: 6.0,
+                                ),
+                                overlayShape: const RoundSliderOverlayShape(
+                                  overlayRadius: 12.0,
+                                ),
                                 trackHeight: 3.0,
                               ),
                               child: Slider(
                                 value: _volume,
-                                onChanged: (val) => setState(() => _volume = val),
+                                onChanged: (val) =>
+                                    setState(() => _volume = val),
                               ),
                             ),
                           ],
@@ -628,7 +693,10 @@ class _GlassListScreenState extends State<GlassListScreen> {
                   // Section Header
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 4.0),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20.0,
+                        vertical: 4.0,
+                      ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -645,7 +713,8 @@ class _GlassListScreenState extends State<GlassListScreen> {
                           ),
                           if (_selectedCategoryId != 'All')
                             GestureDetector(
-                              onTap: () => setState(() => _selectedCategoryId = 'All'),
+                              onTap: () =>
+                                  setState(() => _selectedCategoryId = 'All'),
                               child: const Text(
                                 'Clear Filter',
                                 style: TextStyle(
@@ -663,21 +732,18 @@ class _GlassListScreenState extends State<GlassListScreen> {
                   // Interactive Glass List Rows
                   BackdropGroup(
                     child: SliverList(
-                      delegate: SliverChildBuilderDelegate(
-                        (context, index) {
-                          final item = _filteredMenuItems[index];
-                          return _buildGlassListItem(
-                            context,
-                            title: item.title,
-                            subtitle: item.subtitle,
-                            price: item.price,
-                            icon: item.icon,
-                            badgeColor: item.badgeColor,
-                            flavour: item.flavour,
-                          );
-                        },
-                        childCount: _filteredMenuItems.length,
-                      ),
+                      delegate: SliverChildBuilderDelegate((context, index) {
+                        final item = _filteredMenuItems[index];
+                        return _buildGlassListItem(
+                          context,
+                          title: item.title,
+                          subtitle: item.subtitle,
+                          price: item.price,
+                          icon: item.icon,
+                          badgeColor: item.badgeColor,
+                          flavour: item.flavour,
+                        );
+                      }, childCount: _filteredMenuItems.length),
                     ),
                   ),
 

@@ -51,7 +51,10 @@ class LitchiSegmentedControl<T> extends StatefulWidget {
     this.enableHaptics = true,
     this.enableBlur = true,
     this.shaderRefraction = false,
-  }) : assert(segments.length >= 2, 'LitchiSegmentedControl requires at least 2 segments.');
+  }) : assert(
+         segments.length >= 2,
+         'LitchiSegmentedControl requires at least 2 segments.',
+       );
 
   /// The list of segments available for selection.
   final List<LitchiSegment<T>> segments;
@@ -105,7 +108,9 @@ class LitchiSegmentedControl<T> extends StatefulWidget {
 
 class _LitchiSegmentedControlState<T> extends State<LitchiSegmentedControl<T>> {
   int get _selectedIndex {
-    final idx = widget.segments.indexWhere((s) => s.value == widget.selectedValue);
+    final idx = widget.segments.indexWhere(
+      (s) => s.value == widget.selectedValue,
+    );
     return idx >= 0 ? idx : 0;
   }
 
@@ -122,7 +127,9 @@ class _LitchiSegmentedControlState<T> extends State<LitchiSegmentedControl<T>> {
   Widget build(BuildContext context) {
     final segmentCount = widget.segments.length;
     final activeIndex = _selectedIndex;
-    final resolvedRadius = widget.borderRadius.resolve(Directionality.of(context));
+    final resolvedRadius = widget.borderRadius.resolve(
+      Directionality.of(context),
+    );
 
     final effectivePillFlavour = widget.pillFlavour ?? LitchiFlavour.juicy;
 
@@ -166,10 +173,12 @@ class _LitchiSegmentedControlState<T> extends State<LitchiSegmentedControl<T>> {
                           ),
                           child: DecoratedBox(
                             decoration: BoxDecoration(
-                              color: widget.pillColor ??
+                              color:
+                                  widget.pillColor ??
                                   effectivePillFlavour.tintColor,
                               border: Border.all(
-                                color: widget.pillBorderColor ??
+                                color:
+                                    widget.pillBorderColor ??
                                     Colors.white.withValues(alpha: 0.65),
                                 width: 1.0,
                               ),
@@ -179,10 +188,12 @@ class _LitchiSegmentedControlState<T> extends State<LitchiSegmentedControl<T>> {
                         )
                       : DecoratedBox(
                           decoration: BoxDecoration(
-                            color: widget.pillColor ??
+                            color:
+                                widget.pillColor ??
                                 effectivePillFlavour.tintColor,
                             border: Border.all(
-                              color: widget.pillBorderColor ??
+                              color:
+                                  widget.pillBorderColor ??
                                   Colors.white.withValues(alpha: 0.65),
                               width: 1.0,
                             ),

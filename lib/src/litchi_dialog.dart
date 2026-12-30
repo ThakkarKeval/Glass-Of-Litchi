@@ -59,7 +59,10 @@ class LitchiDialog extends StatelessWidget {
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: 24.0,
+        vertical: 24.0,
+      ),
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth),
         child: LitchiCard(
@@ -147,7 +150,8 @@ Future<T?> showLitchiDialog<T>({
       }
       return child;
     },
-    transitionBuilder: transitionBuilder ??
+    transitionBuilder:
+        transitionBuilder ??
         (context, animation, secondaryAnimation, child) {
           final curved = CurvedAnimation(
             parent: animation,

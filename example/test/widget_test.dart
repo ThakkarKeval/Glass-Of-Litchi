@@ -2,7 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:glass_of_litchi_example/main.dart';
 
 void main() {
-  testWidgets('Verify Glass of Litchi navigation, chips, and reset', (tester) async {
+  testWidgets('Verify Glass of Litchi navigation, chips, and reset', (
+    tester,
+  ) async {
     await tester.pumpWidget(const GlassOfLitchiDemoApp());
     await tester.pumpAndSettle();
 

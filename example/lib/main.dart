@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'color_dots_background.dart';
+
 import 'package:glass_of_litchi/glass_of_litchi.dart';
 
 import 'glass_list_screen.dart';
@@ -68,10 +69,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBody: true,
-      body: IndexedStack(
-        index: _currentTab,
-        children: _screens,
-      ),
+      body: IndexedStack(index: _currentTab, children: _screens),
       // Signature Floating Glass Tab Bar with Sliding Liquid Squircle Pill
       bottomNavigationBar: SafeArea(
         child: Padding(
@@ -81,10 +79,7 @@ class _MainTabScreenState extends State<MainTabScreen> {
             selectedIndex: _currentTab,
             onTabSelected: (index) => setState(() => _currentTab = index),
             items: const [
-              LitchiTabItem(
-                icon: Icons.tune_rounded,
-                label: 'Figma Inspector',
-              ),
+              LitchiTabItem(icon: Icons.tune_rounded, label: 'Figma Inspector'),
               LitchiTabItem(
                 icon: Icons.view_agenda_rounded,
                 label: 'Glass List',
@@ -410,12 +405,15 @@ class _LitchiShowcaseScreenState extends State<LitchiShowcaseScreen> {
                                     horizontal: 10.0,
                                     vertical: 4.0,
                                   ),
-                                  backgroundColor:
-                                      Colors.white.withValues(alpha: 0.12),
+                                  backgroundColor: Colors.white.withValues(
+                                    alpha: 0.12,
+                                  ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(16.0),
                                     side: BorderSide(
-                                      color: Colors.white.withValues(alpha: 0.25),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.25,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -441,12 +439,14 @@ class _LitchiShowcaseScreenState extends State<LitchiShowcaseScreen> {
                           // 1. Light Angle
                           _buildSliderRow(
                             label: 'Light Angle',
-                            valueText: '${_lightAngle.round()}° (${_getAngleLabel(_lightAngle)})',
+                            valueText:
+                                '${_lightAngle.round()}° (${_getAngleLabel(_lightAngle)})',
                             value: _lightAngle,
                             min: 0.0,
                             max: 360.0,
                             divisions: 72,
-                            onChanged: (val) => setState(() => _lightAngle = val),
+                            onChanged: (val) =>
+                                setState(() => _lightAngle = val),
                           ),
 
                           // 2. Light Percent
@@ -456,7 +456,8 @@ class _LitchiShowcaseScreenState extends State<LitchiShowcaseScreen> {
                             value: _lightPercent,
                             min: 0.0,
                             max: 100.0,
-                            onChanged: (val) => setState(() => _lightPercent = val),
+                            onChanged: (val) =>
+                                setState(() => _lightPercent = val),
                           ),
 
                           // 3. Refraction
@@ -466,13 +467,15 @@ class _LitchiShowcaseScreenState extends State<LitchiShowcaseScreen> {
                             value: _refraction,
                             min: 0.0,
                             max: 100.0,
-                            onChanged: (val) => setState(() => _refraction = val),
+                            onChanged: (val) =>
+                                setState(() => _refraction = val),
                           ),
 
                           // 4. Depth
                           _buildSliderRow(
                             label: 'Depth',
-                            valueText: '${_depth.toStringAsFixed(1)} px (3D Slab)',
+                            valueText:
+                                '${_depth.toStringAsFixed(1)} px (3D Slab)',
                             value: _depth,
                             min: 0.0,
                             max: 30.0,
@@ -486,7 +489,8 @@ class _LitchiShowcaseScreenState extends State<LitchiShowcaseScreen> {
                             value: _dispersion,
                             min: 0.0,
                             max: 100.0,
-                            onChanged: (val) => setState(() => _dispersion = val),
+                            onChanged: (val) =>
+                                setState(() => _dispersion = val),
                           ),
 
                           // 6. Frost
@@ -513,7 +517,11 @@ class _LitchiShowcaseScreenState extends State<LitchiShowcaseScreen> {
                           _buildSliderRow(
                             label: 'Corner Smoothing',
                             valueText:
-                                '${(_cornerSmoothing * 100).round()}% (${_cornerSmoothing == 0.0 ? "Circular RRect" : _cornerSmoothing == 0.6 ? "Apple G2 Squircle" : "Superellipse"})',
+                                '${(_cornerSmoothing * 100).round()}% (${_cornerSmoothing == 0.0
+                                    ? "Circular RRect"
+                                    : _cornerSmoothing == 0.6
+                                    ? "Apple G2 Squircle"
+                                    : "Superellipse"})',
                             value: _cornerSmoothing,
                             min: 0.0,
                             max: 1.0,
@@ -605,7 +613,9 @@ class _LitchiShowcaseScreenState extends State<LitchiShowcaseScreen> {
                           ),
                           SwitchListTile(
                             contentPadding: EdgeInsets.zero,
-                            title: const Text('GPU Shader Refraction (Impeller)'),
+                            title: const Text(
+                              'GPU Shader Refraction (Impeller)',
+                            ),
                             subtitle: const Text(
                               'Live optical pixel bending & chromatic aberration',
                               style: TextStyle(fontSize: 12.0),

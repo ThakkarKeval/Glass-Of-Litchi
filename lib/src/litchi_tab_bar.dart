@@ -184,7 +184,10 @@ class _LitchiTabBarState extends State<LitchiTabBar>
                 animation: _pillAnimation,
                 builder: (context, child) {
                   final t = _pillAnimation.value;
-                  final safeTargetIndex = widget.selectedIndex.clamp(0, tabCount - 1);
+                  final safeTargetIndex = widget.selectedIndex.clamp(
+                    0,
+                    tabCount - 1,
+                  );
                   final safePrevIndex = _previousIndex.clamp(0, tabCount - 1);
                   // Interpolate horizontal position between previous and target tab
                   final startX = safePrevIndex * tabWidth;
