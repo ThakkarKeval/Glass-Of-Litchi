@@ -2,7 +2,7 @@
 
 ## Summary
 - **Package Name:** `glass_of_litchi`
-- **Version:** `0.0.3`
+- **Version:** `0.0.4`
 - **Description:** A dewy, organic glassmorphism and liquid glass UI kit for Flutter featuring fruit-toned presets, tactile specular highlights, Apple-style continuous squircle curvature, and zero-setup components.
 - **License:** MIT (`Copyright (c) 2026 Cavern Labs`) — see `LICENSE`.
 - **Repository / Homepage / Issues:** `https://github.com/ThakkarKeval/Glass-Of-Litchi`
@@ -43,7 +43,7 @@ glass_of_litchi/
 ├── memory/                             # Project memory & architecture reference docs
 ├── pubspec.yaml                        # Library manifest (registers shaders/refraction.frag)
 ├── analysis_options.yaml               # Uses package:flutter_lints/flutter.yaml + public_member_api_docs
-├── CHANGELOG.md                        # Release history (0.0.1 -> 0.0.3)
+├── CHANGELOG.md                        # Release history (0.0.1 -> 0.0.4)
 └── README.md                           # User-facing documentation & code samples
 ```
 

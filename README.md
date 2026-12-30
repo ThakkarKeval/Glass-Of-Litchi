@@ -27,7 +27,7 @@ Add `glass_of_litchi` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  glass_of_litchi: ^0.0.3
+  glass_of_litchi: ^0.0.4
 ```
 
 Import the package:
